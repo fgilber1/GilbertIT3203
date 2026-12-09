@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!-- Match the layout width to the device width so the media queries work on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="What HTTP/3 improves, the challenges it faces, and current adoption.">
+    <title>Future of HTTP</title>
+    <!-- One external stylesheet and one external script are shared by every page -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <!-- Header and main menu (collapses behind the Menu button below 900px) -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="site-title" href="index.html">HTTP: The WorldWide Language of the Web</a>
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-menu">
+                <span class="menu-icon" aria-hidden="true"></span> Menu
+            </button>
+            <nav class="main-nav" id="main-menu" aria-label="Main menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="learning-http.html">Learning HTTP</a></li>
+                    <li><a href="http-evolution.html">HTTP Evolution</a></li>
+                    <li><a href="http-security.html">HTTP Security</a></li>
+                    <li><a href="future-of-http.html" aria-current="page">Future of HTTP</a></li>
+                    <li><a href="key-concepts.html">Key Concepts</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="references.html">References</a></li>
+                    <li><a href="about-me.html">About Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="content">
+        <h1>The Future of HTTP</h1>
+        <p class="page-intro">HTTP/3 is the newest version of HTTP. Improvements were made as it has become the main version that will be used for the future.</p>
+
+        <h2>Why HTTP/3 is the Way Forward</h2>
+        <p>HTTP/3 keeps the same requests, methods and status codes as earlier ver versions. What changes is how the messages travel. Instead of TCP, HTTP/3 runs over QUIC, a transport built on UDP that has encryption included. This change of design has resulted in a few improvements.</p>
+        
+        <h2>Faster Connection Setup</h2>
+        <ul>
+            <li>QUIC combines the transport handshake with the TLS 1.3 handshake, so a new connection needs fewer round trips than TCP followed by TLS.</li>
+            <li>A returning vistor can use <strong>0-RTT resumption</strong> to send a request in the first flight of data.</li>
+            <li>Fewer round trips can lower latency and the time to first byte, especially on slow or distant connections.</li>
+        </ul>
+        <p>0-RTT data can be replayed by an attacker, so it should only be used for requests that are harmless to repeat, such as a simple page fetch.</p>
+
+        <h2>Seamless Network Changes</h2>
+        <ul>
+            <li>QUIC identifies a connection with a <strong>connection ID</strong> instead of the sender's IP address and port.</li>
+            <li>A phone that moves from Wi-Fi to cellular data can keep the same connection instead of starting over.</li>
+            <li>Because each stream is delivered independently, a lost packet delays only its own stream, not every request.</li>
+        </ul>
+
+        <h2>Security Built In</h2>
+        <ul>
+            <li>HTTP/3 cannot be used without encryption, because QUIC includes TLS 1.3.</li>
+            <li>There is no plain-text version of HTTP/3 to be downgraded to. A browser can still be tricked into never trying HTTP/3, so sites should keep using HTTPS and HSTS.</li>
+            <li>Most of each QUIC packet is encrypted, which leaves less information for an outsider to inspect or tamper with.</li>
+        </ul>
+
+        <h2>Challenges Still to Solve</h2>
+        <p>Like every earlier version, HTTP/3 has trade-offs that will shape how quickly it spreads.</p>
+        <div class="table-wrap">
+            <table class="stack-table">
+                <caption>Table 1. Challenges for HTTP/3</caption>
+                <thead>
+                    <tr><th scope="col">Challenge</th><th scope="col">What happens</th><th scope="col">What helps</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Blocked UDP</th><td data-label="What happens">Some corporate or public networks block or limit UDP, so a QUIC connection cannot be made.</td><td data-label="What helps">Browsers and servers fall back to HTTP/2 over TCP, so the page still loads.</td></tr>
+                    <tr><th scope="row">Uneven support</th><td data-label="What happens">Major browsers and many large servers and content delivery networks support HTTP/3, but support on smaller servers and older software varies.</td><td data-label="What helps">Keep HTTP/2 and HTTP/1.1 enabled alongside HTTP/3.</td></tr>
+                    <tr><th scope="row">More processing</th><td data-label="What happens">Sources report that QUIC can use more CPU than TCP because encryption and stream handling happen in software.</td><td data-label="What helps">Optimized libraries and hardware support, and measuring before switching.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Adoption Today</h2>
+        <p>As of December 2026, W3Techs reports that about <strong>41.3%</strong> of websites support HTTP/3 and <strong>34.8%</strong> support HTTP/2. These percentages count websites, not the share of web traffic, and many sites offer more than one version.</p>
+
+        <h2>Conclusion</h2>
+        <p>HTTP/3 builds on the same HTTP concepts but moves them onto a faster, more flexible and always-encrypted transport. It is already used by a large share of websites. Because older versions remain as a fallback, the change can continue gradually without breaking sites for people on networks that do not support it.</p>
+
+        <nav class="page-pager" aria-label="Page navigation">
+            <a href="http-security.html">&larr; HTTP Security</a>
+            <a href="key-concepts.html">Key Concepts &rarr;</a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <p>This website is a class project for <a href="https://ksuweb.github.io/IT3203/">IT 3203 Web Development</a></p>
+    </footer>
+</body>
+</html>

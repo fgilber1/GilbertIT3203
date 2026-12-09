@@ -1,6 +1,35 @@
-/* Quiz creation */
-(function () {
+// Runs immediately (the file is loaded in <head>) so the CSS can collapse
+// the menu before the page is drawn
+document.documentElement.classList.add('js');
+
+/* ---------- Site menu ---------- */
+document.addEventListener('DOMContentLoaded', function () {
   'use strict';
+  var button = document.querySelector('.menu-toggle');
+  var menu = document.getElementById('main-menu');
+
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', String(open));  // announced by screen readers
+  }
+
+  button.addEventListener('click', function () {
+    setMenu(!menu.classList.contains('open'));
+  });
+
+  // The Escape key closes an open menu
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) {
+      setMenu(false);
+      button.focus();
+    }
+  });
+});
+
+/* ---------- Quiz Section ---------- */
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  if (!document.getElementById('quiz-form')) { return; }  // not the quiz page
 
   var TIME_LIMIT_SECONDS = 10 * 60;   // 10 minute quiz limit
   var POINTS_PER_QUESTION = 10;       // 10 questions x 10 points = 100
@@ -68,13 +97,15 @@
     updateProgress();
     clearInterval(timerId);
     timerId = setInterval(tick, 500);
-    document.getElementById('q1-input').focus();
+    // Scroll to the first question instead of focusing it, so a phone keyboard
+    // does not pop up and cover the screen as soon as the quiz starts
+    statusBar.scrollIntoView({ block: 'start' });
   }
 
   /* return user answers for correct and incorrect choices*/
   function getAnswer(q) {
     if (q.type === 'text') {
-      // querySelector by name: form.elements[id] would match the <fieldset id="q1"> instead
+      
       return form.querySelector('[name="' + q.id + '"]').value.trim().toLowerCase();
     }
     if (q.type === 'select') {
@@ -130,10 +161,10 @@
 
       rows += '<tr class="' + (ok ? 'row-correct' : 'row-incorrect') + '">' +
         '<th scope="row">' + (i + 1) + '</th>' +
-        '<td>' + points + ' / ' + POINTS_PER_QUESTION + '</td>' +
-        '<td><span class="badge ' + (ok ? 'badge-ok' : 'badge-bad') + '">' +
+        '<td data-label="Score">' + points + ' / ' + POINTS_PER_QUESTION + '</td>' +
+        '<td data-label="Result"><span class="badge ' + (ok ? 'badge-ok' : 'badge-bad') + '">' +
             (ok ? 'Correct' : (isAnswered(q) ? 'Incorrect' : 'Unanswered')) + '</span></td>' +
-        '<td>' + q.display + '</td></tr>';
+        '<td data-label="Correct answer">' + q.display + '</td></tr>';
     });
 
     // Lock the form so answers cannot change after submission
@@ -151,7 +182,7 @@
       '<p class="score-line">Score: <strong>' + total + ' / ' + max + '</strong> (' + percent + '%)</p>' +
       '<p>Time spent: <strong>' + formatTime(spent) + '</strong> of ' + formatTime(TIME_LIMIT_SECONDS) +
         ' &middot; Passing score: ' + PASS_PERCENT + '%</p>' +
-      '<div class="table-wrap"><table class="results-table">' +
+      '<div class="table-wrap"><table class="results-table stack-table">' +
         '<caption>Question-by-question results</caption>' +
         '<thead><tr><th scope="col">Q</th><th scope="col">Score</th><th scope="col">Result</th><th scope="col">Correct answer</th></tr></thead>' +
         '<tbody>' + rows + '</tbody></table></div>' +
@@ -183,9 +214,18 @@
     startBtn.focus();
   }
 
+  // The phone keyboard's Enter key should move on, not submit a half-finished quiz
+  form.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.target.type !== 'text') { return; }
+    e.preventDefault();
+    var next = e.target.closest('fieldset').nextElementSibling;
+    var field = next && next.querySelector('input, select');
+    if (field) { field.focus(); }
+  });
+
   startBtn.addEventListener('click', startQuiz);
   resetBtn.addEventListener('click', resetQuiz);
   form.addEventListener('submit', function (e) { e.preventDefault(); submitQuiz(false); });
   form.addEventListener('input', updateProgress);
   form.addEventListener('change', updateProgress);
-})();
+});
