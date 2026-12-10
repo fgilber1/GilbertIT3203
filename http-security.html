@@ -2,7 +2,7 @@
 <html lang="eng">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Understanding the Security of HyperTezt Transfer Protocol.">
     <title>HTTP Evolution</title>
 
@@ -38,8 +38,16 @@
         <p class="page-intro">The security of Hypertext Transfer Protocol</p>
 
         <h2>HTTPS</h2>
-        <p>Hypertext Transfer Protocol Secure (HTTPS) is the secure version of HTTP. It increases the security of data transfers by using encryption protocols. The protocol in particular that HTTPS uses is the Transport Layer Security (TLS), which secures communication by using an asymmettic public key infrastructure.</p>
-        <p>The two keys in use:</p>
+        <p>Hypertext Transfer Protocol Secure (HTTPS) is the secure version of HTTP. It increases the security of data transfers by using encryption protocols. The protocol in particular that HTTPS uses is the Transport Layer Security (TLS), which secures communication by using an asymmettic public key infrastructure. TLS also provides three types of protections.</p>
+        <p>The three protections include:</p>
+        <ul>
+            <li><strong>Confidentiality:</strong> people watching the network cannot read the data.</li>
+            <li><strong>Integrity:</strong> changes made to the data in transit are detected.</li>
+            <li><strong>Authentication:</strong> the server proves it controls the identity named in its certificate.</li>
+        </ul>
+        
+        <h2>HTTPS Keys</h2>
+        <p>TLS begins with public key cryptography, which uses two keys:</p>
         <ul>
             <li><strong>Private key:</strong> The key is controlled by the owner of a website, and it is kept private. The key lives on a web server and is used to decrypt information encrypted by the public key.</li>
             <li><strong>Public key:</strong> The key is available to everyone who wants to interact with the server in a secure way. The information that is encrypted by the public key can only be detected by the private key.</li>
@@ -52,6 +60,26 @@
             <li><strong>Before encryption:</strong> This is a text that is completely readable</li>
             <li><strong>After encryption:</strong> ITM0IRyiEhVpa6VnKyExMiEgNveroyWBPLgGyfkflYjDaaFf/Kn3bo3OfghBPDWo6AfSHlNtL8N7ITEwIXc1gU5X73xMsJormzzXlwOyrCs+9XCPk63Y+z0=</li>
         </ul>
+
+         <h2>What HTTPS Does Not Protect</h2>
+        <p>The padlock seen in the web browser's address bar (URL bar) means the connection is protected, not that the website is honest. A phishing site can also have a valid certificate. HTTPS likewise cannot fix a server that has been broken into or malware already on the user's device, and observers can still learn information such as which server's IP address was contacted.</p>
+
+        <h2>Further Protections</h2>
+        <div class="table-wrap">
+            <table class="stack-table">
+                <caption>Table 1. Settings that strengthen HTTPS</caption>
+                <thead>
+                    <tr><th scope="col">Settings</th><th scope="col">What It Does</th><th scope="col">Risks Reduced</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Strict-Transport-Security</th><td data-label="What It Does">Tells the browser to use only HTTPS for the site in future.</td><td data-label="Risks Reduced">Downgrade to plain HTTP</td></tr>
+                    <tr><th scope="row">Secure cookie</th><td data-label="What It Does">Sends the cookie only over HTTPS.</td><td data-label="Risks Reduced">Cookie interception</td></tr>
+                    <tr><th scope="row">Http-Only cookie</th><td data-label="What It Does">Hides the cookie from JavaScript.</td><td data-label="Risks Reduced">Cookie theft by injected scripts</td></tr>
+                    <tr><th scope="row">SameSite cookie</th><td data-label="What It Does">Limits sending the cookie with requests from other sites.</td><td data-label="Risks Reduced">Cross-site request forgery</td></tr>
+                </tbody>
+            </table>
+        </div>
+
         
         <nav class="page-pager" aria-label="Page navigation">
             <a href="http-evolution.html">&larr; HTTP Evolution</a>

@@ -2,7 +2,7 @@
 <html lang="eng">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Defining and describing what HTTP is.">
     <title>Learning HTTP</title>
 
@@ -91,6 +91,24 @@ Last-Modified: Wed, 22 Jul 2009 19:15:56 GMT
 Content-Length: 88
 Content-Type: text/html
 Connection: Closed</code></pre>
+
+        <h2>HTTP Status Codes</h2>
+        <p>The first line of a response carries a three-digit status code. The first digit tells the client what kind of result it received.</p>
+        <div class="table-wrap">
+            <table class="stack-table">
+                <caption>Table 2. The five status code classes</caption>
+                <thead>
+                    <tr><th scope="col">Class</th><th scope="col">Meaning</th><th scope="col">Example</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">1xx</th><td data-label="Meaning">Informational: the request was received and work continues.</td><td data-label="Example">100 Continue</td></tr>
+                    <tr><th scope="row">2xx</th><td data-label="Meaning">Success: the request was accepted and handled.</td><td data-label="Example">200 OK</td></tr>
+                    <tr><th scope="row">3xx</th><td data-label="Meaning">Redirection: the client must take another step.</td><td data-label="Example">301 Moved Permanently</td></tr>
+                    <tr><th scope="row">4xx</th><td data-label="Meaning">Client error: something is wrong with the request.</td><td data-label="Example">404 Not Found</td></tr>
+                    <tr><th scope="row">5xx</th><td data-label="Meaning">Server error: the server failed to handle a valid request.</td><td data-label="Example">500 Internal Server Error</td></tr>
+                </tbody>
+            </table>
+        </div>
 
 <!-- Ability to go to next page-->
         <nav class="page-pager" aria-label="Page navigation">
