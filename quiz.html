@@ -8,16 +8,16 @@
 
   <!-- quiz stylesheet added to original website stylesheet -->
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js"></script>
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <a class="site-title" href="index.html">HTTP: The WorldWide Language of the Web</a>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-menu">
-                <span class="menu-icon" aria-hidden="true"></span> Menu
-            </button>
-      <nav class="main-nav" aria-label="Main menu">
+        <span class="menu-icon" aria-hidden="true"></span> Menu
+      </button>
+      <nav id="main-menu" class="main-nav" aria-label="Main menu">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="learning-http.html">Learning HTTP</a></li>
