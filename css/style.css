@@ -24,8 +24,7 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; font-family: var(--font-body); font-size: 1rem; line-height: 1.65; color: var(--text); background: var(--bg); overflow-wrap: break-word; }
 h1, h2, h3 { font-family: var(--font-head); color: var(--navy); line-height: 1.25; }
-
-
+/* fluid headings: clamp(minimum, preferred, maximum) scales with the screen */
 h1 { font-size: clamp(1.7rem, 1.2rem + 2.5vw, 2.3rem); margin: 0 0 0.5rem; }
 h2 { font-size: clamp(1.35rem, 1.15rem + 1vw, 1.6rem); margin: 2rem 0 0.75rem; padding-bottom: 0.3rem; border-bottom: 3px solid var(--teal); }
 h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
@@ -60,12 +59,11 @@ pre { background: var(--navy); color: #e8f1f5; padding: 1rem; border-left: 6px s
 .main-nav { width: 100%; }
 .main-nav ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; }
 .main-nav li { margin: 0; }
-
-/* 44px or taller links to tap */
+/* 44px or taller links are easy to tap */
 .main-nav a { display: flex; align-items: center; min-height: 44px; padding: 0.4rem 0.75rem; color: #dbe7ee; text-decoration: none; border-bottom: 3px solid transparent; border-radius: 4px; }
 .main-nav a:focus { color: #fff; background: var(--teal); }
 .main-nav a[aria-current="page"] { color: #fff; background: var(--teal-dark); border-bottom-color: var(--orange); font-weight: bold; }
-
+/* The menu is only collapsed when JavaScript is running, so it never gets stuck hidden */
 .js .menu-toggle { display: inline-flex; }
 .js .main-nav { display: none; }
 .js .main-nav.open { display: block; }
@@ -85,7 +83,7 @@ main { max-width: 1050px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
 .page-pager a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.4rem 1rem; border: 1px solid var(--teal); border-radius: 4px; background: var(--card); }
 .page-pager span { display: none; }
 
-/* cards: auto-fit adds columns only when there is room */
+/* cards auto-fit adds columns only when there is room */
 .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
 .card { background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--teal); border-radius: 6px; padding: 1.1rem; transition: transform 0.2s, box-shadow 0.2s; }
 .card h3 { margin-top: 0; }
@@ -94,7 +92,7 @@ main { max-width: 1050px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
 .concept-card { border-top-color: var(--orange); }
 .concept-number { display: inline-block; width: 2rem; height: 2rem; line-height: 2rem; text-align: center; background: var(--orange); color: #fff; border-radius: 50%; font-weight: bold; margin-right: 0.5rem; }
 
-/* ---------- Tables (make wide-screen look) ---------- */
+/* ---------- Tables (wide-screen look) ---------- */
 .table-wrap { overflow-x: auto; margin: 1.25rem 0; }
 table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); }
 caption { caption-side: top; text-align: left; font-weight: bold; padding: 0.5rem 0; color: var(--navy); }
@@ -213,7 +211,7 @@ tbody tr:nth-child(even) { background: #f1f6f9; }
   .btn-secondary:hover { background: #e9eef2; }
 }
 
-/* ---------- Phones: each table row becomes a labelled card ---------- */
+/* ---------- Phones table row becomes a labelled card ---------- */
 @media (max-width: 599px) {
   .stack-table, .stack-table caption, .stack-table tbody, .stack-table tr, .stack-table th, .stack-table td { display: block; width: 100%; }
   .stack-table { border: 0; background: none; }
@@ -223,7 +221,7 @@ tbody tr:nth-child(even) { background: #f1f6f9; }
   .stack-table td::before { content: attr(data-label); display: block; font-size: 0.8rem; font-weight: bold; color: var(--teal-dark); }
 }
 
-/* ---------- Tablets: 600px and wider ---------- */
+/* ---------- Tablets 600px and wider ---------- */
 @media (min-width: 600px) {
   body { font-size: 1.05rem; }
   .header-inner, main { padding-left: 1.5rem; padding-right: 1.5rem; }
@@ -236,7 +234,7 @@ tbody tr:nth-child(even) { background: #f1f6f9; }
   .btn { width: auto; }
 }
 
-/* ---------- Desktops: 900px and wider ---------- */
+/* ---------- 10. Desktops: 900px and wider ---------- */
 @media (min-width: 900px) {
   .site-title { flex-basis: 100%; font-size: 1.4rem; }
   .js .menu-toggle { display: none; }          /* no Menu button needed */
@@ -246,7 +244,7 @@ tbody tr:nth-child(even) { background: #f1f6f9; }
   main { padding-top: 2rem; }
 }
 
-/* ---------- reduce motion setting ---------- */
+/* ---------- 11. Respect the "reduce motion" setting ---------- */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
