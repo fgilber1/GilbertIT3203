@@ -53,6 +53,17 @@
             <li><strong>Public key:</strong> The key is available to everyone who wants to interact with the server in a secure way. The information that is encrypted by the public key can only be detected by the private key.</li>
         </ul>
 
+        <h2>The TLS 1.3 Handshake</h2>
+        <figure>
+            <picture>
+                <source media="(max-width: 599px)" srcset="images/tls-handshake-small.svg" width="360" height="350">
+                <img src="images/tls-handshake.svg" width="800" height="350" alt="Diagram: client sends ClientHello with a key share; server answers with ServerHello, certificate and proof; client sends Finished; encrypted data flows both ways.">
+            </picture>
+            <figcaption>Figure 1. A simplified TLS 1.3 handshake.</figcaption>
+        </figure>
+        <p>TLS 1.3 removed the older method in which the browser encrypted a secret directly with the server's long-term public key. Fresh key exchange values give <strong>forward secrecy</strong>. Forward secrecy ensures that past encrypted sessions stay safe and protected even if a server's long-term private key is later stolen. A returning visitor can also send "0-RTT" data immediately, but that early data can be replayed by an attacker, so it should only be used for requests that are harmless to repeat.</p>
+
+        
         <h2>Importance of HTTPS</h2>
         <p>HTTPS prevents websites from having their information broadcast in a way that is easily viewed by anyone looking on the network. Using regular HTTP, the data can easily be found by using free software because the information is broken down into said data. This makes communication over an unsecure medium, such as public WiFi, very vulnerable to being intercepted. In comparison, HTTPS is encrypted when being used so even if the packets of data are intercepted, the information will not come across plainly.</p>
         <p>An example of information before and after encryption:</p>
