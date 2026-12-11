@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="240" viewBox="0 0 800 240" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<!-- A client sends a request and the server returns a response (original diagram made for this project) -->
+<title>A client sends a request and the server returns a response</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e8590c"/></marker></defs>
+<rect width="800" height="240" rx="10" fill="#fff"/>
+<rect x="30" y="60" width="200" height="120" rx="8" fill="#14213d"/><text x="130.0" y="114.6" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">Client</text><text x="130.0" y="138.0" text-anchor="middle" fill="#fff" font-size="18" font-weight="normal">(web browser)</text><rect x="570" y="60" width="200" height="120" rx="8" fill="#0b7285"/><text x="670.0" y="126.3" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">Web server</text><line x1="240" y1="90" x2="560" y2="90" stroke="#e8590c" stroke-width="3" marker-end="url(#a)"/><text x="400" y="76" text-anchor="middle" fill="#14213d" font-size="16">1. HTTP request: GET /index.html</text><line x1="560" y1="150" x2="240" y2="150" stroke="#e8590c" stroke-width="3" marker-end="url(#a)"/><text x="400" y="178" text-anchor="middle" fill="#14213d" font-size="16">2. HTTP response: 200 OK + HTML</text>
+</svg>
